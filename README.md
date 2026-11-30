@@ -1,6 +1,6 @@
 # dsh-plugin-sync
 
-[![test](https://github.com/L-Y-Zhing-01/dsh-plugin-sync/actions/workflows/test.yml/badge.svg)](https://github.com/L-Y-Zhing-01/dsh-plugin-sync/actions/workflows/test.yml)
+[![test](https://github.com/L-Y-Zhing-01/dsh-sync-alan/actions/workflows/test.yml/badge.svg)](https://github.com/L-Y-Zhing-01/dsh-sync-alan/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Sync **non-official DeepSeek Harness (DSH) plugins** and their enabled state across computers through a Nutstore WebDAV manifest.

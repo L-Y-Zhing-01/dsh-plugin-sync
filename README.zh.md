@@ -1,6 +1,6 @@
 # dsh-plugin-sync
 
-[![test](https://github.com/L-Y-Zhing-01/dsh-plugin-sync/actions/workflows/test.yml/badge.svg)](https://github.com/L-Y-Zhing-01/dsh-plugin-sync/actions/workflows/test.yml)
+[![test](https://github.com/L-Y-Zhing-01/dsh-sync-alan/actions/workflows/test.yml/badge.svg)](https://github.com/L-Y-Zhing-01/dsh-sync-alan/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 在多台电脑之间同步 **非官方 DeepSeek Harness（DSH）插件**及其启用状态。云端清单存放在坚果云 WebDAV。

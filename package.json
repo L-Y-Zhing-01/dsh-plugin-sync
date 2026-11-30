@@ -6,11 +6,11 @@
   "author": "L-Y-Zhing-01",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/L-Y-Zhing-01/dsh-plugin-sync.git"
+    "url": "git+https://github.com/L-Y-Zhing-01/dsh-sync-alan.git"
   },
-  "homepage": "https://github.com/L-Y-Zhing-01/dsh-plugin-sync#readme",
+  "homepage": "https://github.com/L-Y-Zhing-01/dsh-sync-alan#readme",
   "bugs": {
-    "url": "https://github.com/L-Y-Zhing-01/dsh-plugin-sync/issues"
+    "url": "https://github.com/L-Y-Zhing-01/dsh-sync-alan/issues"
   },
   "type": "module",
   "main": "index.js",

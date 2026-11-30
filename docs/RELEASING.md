@@ -26,7 +26,7 @@ If you have Git:
 git init -b main
 git add .
 git commit -m "feat: initial dsh-plugin-sync release"
-git remote add origin https://github.com/L-Y-Zhing-01/dsh-plugin-sync.git
+git remote add origin https://github.com/L-Y-Zhing-01/dsh-sync-alan.git
 git push -u origin main
 ```
 

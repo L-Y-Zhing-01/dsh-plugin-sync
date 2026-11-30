@@ -20,7 +20,7 @@ Thanks for improving `dsh-plugin-sync`.
 ## Development setup
 
 ```bash
-git clone https://github.com/L-Y-Zhing-01/dsh-plugin-sync.git
+git clone https://github.com/L-Y-Zhing-01/dsh-sync-alan.git
 cd dsh-plugin-sync
 npm test
 ```
