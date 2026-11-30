@@ -6,6 +6,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Shared identifiers (plugin id, HTTP bridge path and request header, credential
+  key prefix, state directory) live in `src/constants.js`; the manifest and
+  credential defaults derive from them.
+- The documentation checker matches machine-specific paths and accounts with
+  generic patterns instead of embedding the values it guards against.
+- A generic error keeps a localized body; the Host's technical message moves to
+  the details block.
+
+### Fixed
+
+- A missing `DSH_PROFILE` is resolved from `DSH_PROFILE_DIR` before falling back
+  to the `desktop` profile name.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

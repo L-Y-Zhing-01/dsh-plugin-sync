@@ -20,6 +20,7 @@ dsh-plugin-sync/
 ├─ cordis.patch.yml         Inserts one Host row
 ├─ src/
 │  ├─ config.js             Schemastery Config schema (volatile fields)
+│  ├─ constants.js          Shared ids: bridge path/header, key prefix, state dir
 │  ├─ model.js              Manifest model, normalization, diff, merge, versions
 │  ├─ official.js           Two-stage official classification
 │  ├─ inventory.js          Profile package.json + node_modules inventory

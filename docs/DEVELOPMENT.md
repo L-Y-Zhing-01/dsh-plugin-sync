@@ -43,6 +43,7 @@ node --check src/*.js
 | `index.js` | Host export, dependency injection, runtime lifetime |
 | `client.js` | Settings section, dictionaries, styles, polling |
 | `src/config.js` | Schemastery schema and live-value reader |
+| `src/constants.js` | Shared ids: bridge path/header, credential prefix, state directory |
 | `src/model.js` | Manifest model, normalization, diff/merge, semver, cloud version repair |
 | `src/official.js` | Official-list loading and fail-closed classification |
 | `src/inventory.js` | Profile `package.json` and `node_modules` inspection |
