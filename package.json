@@ -1,0 +1,79 @@
+{
+  "name": "dsh-plugin-sync",
+  "version": "1.0.0",
+  "description": "Sync non-official DSH plugins and their enabled state across computers through a Nutstore WebDAV manifest",
+  "license": "MIT",
+  "author": "L-Y-Zhing-01",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/L-Y-Zhing-01/dsh-plugin-sync.git"
+  },
+  "homepage": "https://github.com/L-Y-Zhing-01/dsh-plugin-sync#readme",
+  "bugs": {
+    "url": "https://github.com/L-Y-Zhing-01/dsh-plugin-sync/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "docs:check": "node scripts/check-docs.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=18.17",
+    "dsh": ">=0.2.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-official-bundles": ">=0.2.0",
+    "@deepseek-ai/schemastery": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-official-bundles": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "plugin-sync",
+    "nutstore",
+    "webdav"
+  ]
+}

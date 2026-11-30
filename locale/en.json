@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plugin sync",
+    "description": "Sync non-official DSH plugins and their enabled state across computers through Nutstore WebDAV. Open Settings → Plugin sync to save a Nutstore account and application password, test the connection, upload local plugins, and review local-only, cloud-only, version-mismatch, and pending-review rows. The application password is stored in the DSH credential store. Restart the DSH profile after automatic installation."
+  }
+}

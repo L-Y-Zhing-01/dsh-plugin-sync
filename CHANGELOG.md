@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-30
+
+### Added
+
+- Nutstore WebDAV synchronization of non-official DSH plugin inventories.
+- Automatic install of missing portable npm/GitHub plugins.
+- Cloud `enabled` as the authoritative enablement source, with local-only
+  plugins disabled but retained.
+- First-sync safety: an empty or never-fetched cloud manifest never disables
+  local plugins.
+- Settings → Plugin sync section with connection test, credential storage,
+  upload confirmation, cloud/local tables, status badges, and observable jobs.
+- Two-stage official classification using `@deepseek-ai/dsh-official-bundles`;
+  scope matches without a list hit remain in manual review.
+- Explicit per-plugin cloud state upload for already-recorded plugins.
+- Semver-aware version handling: local-newer versions repair the cloud row,
+  local-lower versions offer an explicit upgrade to the newest published
+  compatible version (not the cloud version).
+- Nutstore `AncestorsNotFound` handling: missing collections are created and
+  `MKCOL` is retried without a trailing slash when necessary.
+- English and Chinese UI, plugin metadata, and documentation.
+- Configuration, architecture, troubleshooting, development, releasing,
+  security, contribution, and code-of-conduct documentation.
+- GitHub issue templates, pull-request template, CI workflow, and repository
+  metadata.
+- Test suite covering model, inventory, storage, sync policy, version repair,
+  upgrade, and credential-safe behavior.
+
+### Security
+
+- Application password stored in the DSH credential store, never returned to
+  the Client or written to the manifest/state/logs.
+- Same-origin settings bridge with JSON and custom-header checks for mutations.
+- Manifest paths confined to the configured WebDAV base.

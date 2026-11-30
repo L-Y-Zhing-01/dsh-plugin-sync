@@ -1,0 +1,29 @@
+# Dependencies and generated output
+node_modules/
+coverage/
+dist/
+tmp/
+
+# Local environment and editor state
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and local diagnostics
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local harness and task scratch directories
+.workbuddy/
+.dsh/
+plugin-sync-state*.json

@@ -1,0 +1,45 @@
+name: Configuration
+description: Ask for help with a DSH or Nutstore configuration
+title: "[Config]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove application passwords, account credentials, and local paths before posting.
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH version
+    validations:
+      required: true
+  - type: input
+    id: webdav
+    attributes:
+      label: WebDAV server URL
+      placeholder: "https://dav.jianguoyun.com/dav/"
+    validations:
+      required: true
+  - type: input
+    id: manifest
+    attributes:
+      label: Manifest path
+      placeholder: "/dsh-plugin-sync/dsh-plugin-sync.json"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Include the redacted error code, message, and action.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I used a Nutstore application password, not the login password.
+          required: true
+        - label: I removed credentials from the report.
+          required: true

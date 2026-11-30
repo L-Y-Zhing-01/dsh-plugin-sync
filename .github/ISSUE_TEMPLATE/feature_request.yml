@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a focused improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This plugin is intentionally limited to non-official plugin inventory,
+        WebDAV synchronization, enablement, versions, and the settings UI.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the smallest change that solves it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not require storing the Nutstore password in plain configuration.
+          required: true
+        - label: This does not uninstall plugins automatically.
+          required: true
+        - label: This does not treat a `@deepseek-ai/` scope as official without a list hit.
+          required: true
