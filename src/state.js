@@ -2,7 +2,7 @@
  * Non-secret, profile-scoped persistence for the last sync result and the
  * cached cloud manifest. Secrets never enter this file.
  *
- * @module dsh-plugin-sync/state
+ * @module dsh-sync-alan/state
  */
 
 import fsp from 'node:fs/promises'

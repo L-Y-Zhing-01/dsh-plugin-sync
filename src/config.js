@@ -7,7 +7,7 @@
  * password is deliberately not here — it is a credential record, and this
  * schema only names that record's key.
  *
- * @module dsh-plugin-sync/config
+ * @module dsh-sync-alan/config
  */
 
 import { createRequire } from 'node:module'
@@ -17,6 +17,7 @@ import {
   DEFAULT_CREDENTIAL_KEY,
   DEFAULT_MANIFEST_PATH,
   DEFAULT_SERVER_URL,
+  PLUGIN_NAME,
 } from './model.js'
 
 /** Resolve schemastery from the running DSH installation, not from this checkout. */
@@ -42,7 +43,7 @@ async function loadSchemastery() {
       }
     }
   }
-  throw new Error('dsh-plugin-sync: cannot resolve @deepseek-ai/schemastery from this DSH installation')
+  throw new Error(`${PLUGIN_NAME}: cannot resolve @deepseek-ai/schemastery from this DSH installation`)
 }
 
 const z = await loadSchemastery()

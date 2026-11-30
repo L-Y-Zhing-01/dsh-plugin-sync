@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem with dsh-plugin-sync
+description: Report a reproducible problem with dsh-sync-alan
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -18,7 +18,7 @@ body:
   - type: input
     id: plugin-version
     attributes:
-      label: dsh-plugin-sync version
+      label: dsh-sync-alan version
       placeholder: "1.0.0"
     validations:
       required: true

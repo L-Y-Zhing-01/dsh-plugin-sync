@@ -1,5 +1,5 @@
-# dsh-plugin-sync bundle patch.
+# dsh-sync-alan bundle patch.
 # One Host row; the settings UI is served from the same package's client bundle.
 - insert:
     - id: plugin-sync
-      name: dsh-plugin-sync
+      name: dsh-sync-alan

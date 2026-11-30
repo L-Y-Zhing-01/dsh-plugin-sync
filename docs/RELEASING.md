@@ -7,7 +7,7 @@ This repository has no build step. A release is a versioned package tag plus a t
 Create the repository as an **empty public repository**:
 
 - owner: `L-Y-Zhing-01`
-- name: `dsh-plugin-sync`
+- name: `dsh-sync-alan`
 - description: `Sync non-official DSH plugins and their enabled state across computers through Nutstore WebDAV.`
 - do **not** enable GitHub's README, `.gitignore`, or license initialization; all three already exist in this directory.
 
@@ -25,7 +25,7 @@ If you have Git:
 ```bash
 git init -b main
 git add .
-git commit -m "feat: initial dsh-plugin-sync release"
+git commit -m "feat: initial dsh-sync-alan release"
 git remote add origin https://github.com/L-Y-Zhing-01/dsh-sync-alan.git
 git push -u origin main
 ```

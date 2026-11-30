@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for improving `dsh-plugin-sync`.
+Thanks for improving `dsh-sync-alan`.
 
 ## Before you start
 
@@ -21,7 +21,7 @@ Thanks for improving `dsh-plugin-sync`.
 
 ```bash
 git clone https://github.com/L-Y-Zhing-01/dsh-sync-alan.git
-cd dsh-plugin-sync
+cd dsh-sync-alan
 npm test
 ```
 

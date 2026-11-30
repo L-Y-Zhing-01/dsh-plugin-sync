@@ -9,7 +9,7 @@
 ## Install the checkout into a profile
 
 ```text
-plugin_manager install_bundle target="<absolute-path-to-dsh-plugin-sync>"
+plugin_manager install_bundle target="<absolute-path-to-dsh-sync-alan>"
 ```
 
 The manager links this directory into the active profile. Restart the profile after changing Host code; the Client module is served by DSH's client-module system.

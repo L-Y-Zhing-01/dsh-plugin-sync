@@ -4,7 +4,7 @@
  * and enablement go through `pluginManager`, the same implementation behind
  * `dsh plugin`.
  *
- * @module dsh-plugin-sync/sync
+ * @module dsh-sync-alan/sync
  */
 
 import { readLocalInventory, publicInventory } from './inventory.js'

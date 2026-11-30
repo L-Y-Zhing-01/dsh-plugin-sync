@@ -1,4 +1,4 @@
-# dsh-plugin-sync
+# dsh-sync-alan
 
 [![test](https://github.com/L-Y-Zhing-01/dsh-sync-alan/actions/workflows/test.yml/badge.svg)](https://github.com/L-Y-Zhing-01/dsh-sync-alan/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -7,7 +7,9 @@ Sync **non-official DeepSeek Harness (DSH) plugins** and their enabled state acr
 
 English | [简体中文](README.zh.md)
 
-`dsh-plugin-sync` is a DSH bundle with a Host plugin and a **Settings → Plugin sync** page. It records the third-party plugins installed in a profile, installs missing portable plugins on another machine, and uses the cloud manifest as the authority for whether each plugin is enabled.
+`dsh-sync-alan` is a DSH bundle with a Host plugin and a **Settings → Plugin sync** page. It records the third-party plugins installed in a profile, installs missing portable plugins on another machine, and uses the cloud manifest as the authority for whether each plugin is enabled.
+
+> Renamed from `dsh-plugin-sync`. The manifest path, credential key, HTTP bridge, and state directory keep the `dsh-plugin-sync` namespace so an existing cloud manifest, saved application password, and profile configuration keep working. Remove the old bundle before installing this one.
 
 ## Why
 
@@ -31,7 +33,7 @@ After moving to another computer, a DSH user normally has to find each community
 From the DSH UI, open **Plugins → Add plugin** and choose this directory, or run the equivalent plugin-manager action:
 
 ```text
-plugin_manager install_bundle target="<absolute-path-to-dsh-plugin-sync>"
+plugin_manager install_bundle target="<absolute-path-to-dsh-sync-alan>"
 ```
 
 Restart the DSH profile after installation so the Host and Client halves are fully loaded.

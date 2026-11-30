@@ -7,7 +7,7 @@
  * checks the page origin, requires JSON + a plugin header on mutations, and
  * only exposes this plugin's own operations.
  *
- * @module dsh-plugin-sync/runtime
+ * @module dsh-sync-alan/runtime
  */
 
 import path from 'node:path'

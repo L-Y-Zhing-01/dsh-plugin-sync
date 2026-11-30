@@ -1,5 +1,5 @@
 {
-  "name": "dsh-plugin-sync",
+  "name": "dsh-sync-alan",
   "version": "1.0.0",
   "description": "Sync non-official DSH plugins and their enabled state across computers through a Nutstore WebDAV manifest",
   "license": "MIT",

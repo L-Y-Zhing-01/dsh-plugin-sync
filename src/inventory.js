@@ -4,7 +4,7 @@
  * deselected (so a disabled plugin can still be re-enabled without a
  * reinstall).
  *
- * @module dsh-plugin-sync/inventory
+ * @module dsh-sync-alan/inventory
  */
 
 import fsp from 'node:fs/promises'

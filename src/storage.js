@@ -5,7 +5,7 @@
  * those four operations behind `StorageAdapter` leaves room for another
  * backend (an S3 bucket, a LAN share service) without touching sync policy.
  *
- * @module dsh-plugin-sync/storage
+ * @module dsh-sync-alan/storage
  */
 
 import { DEFAULT_MANIFEST_PATH } from './model.js'

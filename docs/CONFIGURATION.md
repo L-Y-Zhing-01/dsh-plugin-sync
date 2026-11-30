@@ -1,9 +1,11 @@
 # Configuration
 
-`dsh-plugin-sync` has two separate kinds of state:
+`dsh-sync-alan` has two separate kinds of state:
 
 1. **Plugin configuration** — connection address, account, manifest path, and behavior switches. It is stored through DSH's config editor in the active profile patch.
 2. **Secret** — the Nutstore application password. It is stored in the DSH credential store, never in the configuration.
+
+Wire identifiers keep the original `dsh-plugin-sync` namespace after the package was renamed to `dsh-sync-alan`: the default manifest path, credential key prefix, HTTP bridge path and header, and state directory are unchanged, so existing manifests, credentials, and saved settings keep working.
 
 The settings page is the recommended interface. The fields below are also accepted when composing the profile by hand.
 
@@ -29,7 +31,7 @@ A hand-written override may look like this:
 
 ```yaml
 - id: plugin-sync
-  name: dsh-plugin-sync
+  name: dsh-sync-alan
   config:
     serverUrl: https://dav.jianguoyun.com/dav/
     account: name@example.com

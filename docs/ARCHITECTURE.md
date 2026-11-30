@@ -2,7 +2,7 @@
 
 ## Design goals
 
-`dsh-plugin-sync` is a DSH bundle, not a standalone service. It should:
+`dsh-sync-alan` is a DSH bundle, not a standalone service. It should:
 
 - use the profile's own plugin manager instead of editing `node_modules`;
 - use DSH's credential store for the Nutstore application password;
@@ -14,7 +14,7 @@
 ## Package shape
 
 ```text
-dsh-plugin-sync/
+dsh-sync-alan/
 ├─ index.js                 Host entry: apply / inject / Config
 ├─ client.js                Settings → Plugin sync browser module
 ├─ cordis.patch.yml         Inserts one Host row

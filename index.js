@@ -1,19 +1,20 @@
 /**
- * dsh-plugin-sync Host half.
+ * dsh-sync-alan Host half.
  *
  * The bundle inserts one Host row. It owns the WebDAV sync engine and serves
  * the same-origin JSON bridge used by the settings section; the browser half
  * is `client.js`.
  *
- * @module dsh-plugin-sync
+ * @module dsh-sync-alan
  */
 
+import { PLUGIN_ID } from './src/constants.js'
 import { Config } from './src/config.js'
 import { PluginSyncRuntime } from './src/runtime.js'
 import { errorMessage } from './src/util.js'
 
 export { Config }
-export const name = 'dsh-plugin-sync'
+export const name = PLUGIN_ID
 export const inject = ['pluginManager']
 
 /**

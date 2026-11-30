@@ -1,19 +1,21 @@
 /**
- * Data model for `dsh-plugin-sync`.
+ * Data model for `dsh-sync-alan`.
  *
  * The manifest is deliberately small and versioned. Every field the two
  * machines exchange is plain JSON so an older DSH can still read the file and
  * a person can inspect or repair it in a text editor.
  *
- * @module dsh-plugin-sync/model
+ * @module dsh-sync-alan/model
  */
 
-import { CREDENTIAL_KEY_PREFIX, PLUGIN_ID } from './constants.js'
+import { CREDENTIAL_KEY_PREFIX, LEGACY_PLUGIN_ID, PLUGIN_ID } from './constants.js'
 
 export const SCHEMA_VERSION = 1
 export const PLUGIN_NAME = PLUGIN_ID
 export const DEFAULT_SERVER_URL = 'https://dav.jianguoyun.com/dav/'
-export const DEFAULT_MANIFEST_PATH = `/${PLUGIN_ID}/${PLUGIN_ID}.json`
+// The manifest path and credential key keep the original `dsh-plugin-sync`
+// namespace so an existing cloud manifest and saved app password still work.
+export const DEFAULT_MANIFEST_PATH = `/${LEGACY_PLUGIN_ID}/${LEGACY_PLUGIN_ID}.json`
 export const DEFAULT_CREDENTIAL_KEY = `${CREDENTIAL_KEY_PREFIX}nutstore-app-password`
 
 /** @typedef {'npm' | 'github' | 'local' | 'tarball'} SourceType */

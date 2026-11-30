@@ -1,4 +1,4 @@
-# dsh-plugin-sync
+# dsh-sync-alan
 
 [![test](https://github.com/L-Y-Zhing-01/dsh-sync-alan/actions/workflows/test.yml/badge.svg)](https://github.com/L-Y-Zhing-01/dsh-sync-alan/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -7,7 +7,9 @@
 
 [English](README.md) | 简体中文
 
-`dsh-plugin-sync` 是一个 DSH bundle，包含 Host 插件和 **设置 → 插件同步** 页面。它把当前 profile 中已安装的第三方插件记录下来；在另一台电脑登录后安装缺失的可移植插件，并以云端清单的 `enabled` 字段作为启用状态的权威来源。
+`dsh-sync-alan` 是一个 DSH bundle，包含 Host 插件和 **设置 → 插件同步** 页面。它把当前 profile 中已安装的第三方插件记录下来；在另一台电脑登录后安装缺失的可移植插件，并以云端清单的 `enabled` 字段作为启用状态的权威来源。
+
+> 由 `dsh-plugin-sync` 改名而来。清单路径、凭据键、HTTP bridge 和状态目录继续保留 `dsh-plugin-sync` 命名空间，因此已有的云端清单、应用密码和 profile 配置不受影响；安装新包前请先移除旧 bundle。
 
 ## 为什么需要它
 
@@ -31,7 +33,7 @@
 在 DSH 中打开 **插件 → 添加插件**，选择本目录；或执行等价的插件管理器操作：
 
 ```text
-plugin_manager install_bundle target="<dsh-plugin-sync 的绝对路径>"
+plugin_manager install_bundle target="<dsh-sync-alan 的绝对路径>"
 ```
 
 安装后重启 DSH profile，让 Host 和 Client 两部分完全加载。

@@ -105,7 +105,7 @@ Restart the DSH profile. Host plugins cannot always be replaced live.
 
 ### The plugin itself is not installed on the new machine
 
-The sync manifest cannot install `dsh-plugin-sync` because the plugin has to run before it can read the manifest. Install it once by path or from the package source, then configure the same account and application password.
+The sync manifest cannot install `dsh-sync-alan` because the plugin has to run before it can read the manifest. Install it once by path or from the package source, then configure the same account and application password.
 
 ## UI
 

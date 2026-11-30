@@ -8,6 +8,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Renamed the package and bundle to `dsh-sync-alan` (repository
+  `L-Y-Zhing-01/dsh-sync-alan`). The manifest path, credential key prefix, HTTP
+  bridge path and header, state directory, and settings section id keep the
+  original `dsh-plugin-sync` namespace so existing manifests, credentials, saved
+  settings, and clients keep working. Remove the old bundle before installing
+  this one.
 - Shared identifiers (plugin id, HTTP bridge path and request header, credential
   key prefix, state directory) live in `src/constants.js`; the manifest and
   credential defaults derive from them.

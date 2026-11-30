@@ -8,7 +8,7 @@
  * "suspected" and therefore never enters an automatic upload, install, or
  * disable path.
  *
- * @module dsh-plugin-sync/official
+ * @module dsh-sync-alan/official
  */
 
 import { createRequire } from 'node:module'
