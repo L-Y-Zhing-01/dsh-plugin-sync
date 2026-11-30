@@ -8,11 +8,13 @@
  * @module dsh-plugin-sync/model
  */
 
+import { CREDENTIAL_KEY_PREFIX, PLUGIN_ID } from './constants.js'
+
 export const SCHEMA_VERSION = 1
-export const PLUGIN_NAME = 'dsh-plugin-sync'
+export const PLUGIN_NAME = PLUGIN_ID
 export const DEFAULT_SERVER_URL = 'https://dav.jianguoyun.com/dav/'
-export const DEFAULT_MANIFEST_PATH = '/dsh-plugin-sync/dsh-plugin-sync.json'
-export const DEFAULT_CREDENTIAL_KEY = 'dsh-plugin-sync/nutstore-app-password'
+export const DEFAULT_MANIFEST_PATH = `/${PLUGIN_ID}/${PLUGIN_ID}.json`
+export const DEFAULT_CREDENTIAL_KEY = `${CREDENTIAL_KEY_PREFIX}nutstore-app-password`
 
 /** @typedef {'npm' | 'github' | 'local' | 'tarball'} SourceType */
 /** @typedef {'portable' | 'machine-bound'} Portability */

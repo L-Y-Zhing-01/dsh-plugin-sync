@@ -13,6 +13,7 @@
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { readConfig } from './config.js'
+import { API_PATH, API_REQUEST_HEADER, CREDENTIAL_KEY_PREFIX } from './constants.js'
 import { emptyManifest, normalizeManifest } from './model.js'
 import { loadOfficialBundles, officialClassificationState } from './official.js'
 import { readState, writeState, defaultState } from './state.js'
@@ -31,7 +32,6 @@ import {
   stateFilePath,
 } from './util.js'
 
-const API_PATH = '/dsh-plugin-sync/api'
 const MAX_BODY_BYTES = 512 * 1024
 const INVENTORY_TTL_MS = 2500
 
@@ -58,8 +58,9 @@ function normalizeServerUrl(value) {
 /** @param {string} value */
 function normalizeCredentialKey(value) {
   const key = String(value || '').trim()
-  if (!/^dsh-plugin-sync\/[A-Za-z0-9._-]+$/.test(key)) {
-    throw new SyncError('config', 'The credential record key must look like "dsh-plugin-sync/<id>".')
+  const suffix = key.startsWith(CREDENTIAL_KEY_PREFIX) ? key.slice(CREDENTIAL_KEY_PREFIX.length) : ''
+  if (!/^[A-Za-z0-9._-]+$/.test(suffix)) {
+    throw new SyncError('config', `The credential record key must look like "${CREDENTIAL_KEY_PREFIX}<id>".`)
   }
   return key
 }
@@ -510,7 +511,7 @@ export class PluginSyncRuntime {
         this.respond(res, 200, { ok: true, data: await this.getState() })
         return
       }
-      if (req.headers['x-dsh-plugin-sync'] !== '1') {
+      if (req.headers[API_REQUEST_HEADER] !== '1') {
         this.respond(res, 400, { ok: false, error: { code: 'bad-request', message: 'Missing plugin request header.' } })
         return
       }

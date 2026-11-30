@@ -2,6 +2,7 @@
 
 import os from 'node:os'
 import path from 'node:path'
+import { STATE_DIRECTORY } from './constants.js'
 
 /** A failure with a stable code the settings UI can translate and act on. */
 export class SyncError extends Error {
@@ -59,7 +60,12 @@ export function dshHome() {
 }
 
 export function profileName() {
-  return process.env.DSH_PROFILE || 'desktop'
+  if (process.env.DSH_PROFILE) return process.env.DSH_PROFILE
+  // The profile directory names the profile when DSH did not export its name.
+  if (process.env.DSH_PROFILE_DIR) return path.basename(path.resolve(process.env.DSH_PROFILE_DIR))
+  // The desktop app's default profile, used only by a process DSH launched
+  // without either environment fact.
+  return 'desktop'
 }
 
 export function profileDir() {
@@ -70,7 +76,7 @@ export function profileDir() {
 /** A profile-scoped, non-secret state path. */
 export function stateFilePath() {
   const safeProfile = profileName().replace(/[^A-Za-z0-9._-]+/g, '_')
-  return path.join(dshHome(), 'plugin-sync', `state-${safeProfile}.json`)
+  return path.join(dshHome(), STATE_DIRECTORY, `state-${safeProfile}.json`)
 }
 
 export function credentialsFilePath() {

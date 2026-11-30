@@ -13,11 +13,13 @@ const root = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
 const errors = []
 const textExtensions = new Set(['.md', '.json', '.yml', '.yaml', '.js', '.mjs'])
 const skipDirectories = new Set(['node_modules', '.git', 'coverage', 'dist', 'tmp'])
-const personalFragments = [
-  ['H:', '\\LAN\\'],
-  ['C:', '\\Users\\'],
-  ['997088963', '@qq.com'],
-  ['yingzhi', '.lan'],
+// Patterns, not literal values: a checker that embeds the exact account or
+// hostname it guards against publishes that value in the repository.
+const personalPatterns = [
+  /[A-Za-z]:\\LAN\\/i,
+  /[A-Za-z]:\\Users\\/i,
+  /@qq\.com\b/i,
+  /\.lan\b/i,
 ]
 
 function walk(directory) {
@@ -54,8 +56,8 @@ for (const file of files) {
     }
   }
   if (relative !== 'scripts/check-docs.mjs') {
-    for (const [prefix, suffix] of personalFragments) {
-      if (text.includes(`${prefix}${suffix}`)) {
+    for (const pattern of personalPatterns) {
+      if (pattern.test(text)) {
         errors.push(`${relative}: contains a machine-specific path or account fragment`)
       }
     }

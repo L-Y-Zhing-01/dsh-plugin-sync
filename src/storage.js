@@ -8,6 +8,7 @@
  * @module dsh-plugin-sync/storage
  */
 
+import { DEFAULT_MANIFEST_PATH } from './model.js'
 import { SyncError, errorMessage, redactUrl } from './util.js'
 
 const PROPFIND_BODY = [
@@ -380,7 +381,7 @@ export class NutstoreWebDAVAdapter extends StorageAdapter {
 /** @param {unknown} value */
 export function normalizeManifestPath(value) {
   let input = String(value || '').trim()
-  if (!input) input = '/dsh-plugin-sync/dsh-plugin-sync.json'
+  if (!input) input = DEFAULT_MANIFEST_PATH
   if (/^https?:\/\//i.test(input)) {
     throw new SyncError('config', 'The manifest path must be a path, not a URL. Set the server URL separately.')
   }

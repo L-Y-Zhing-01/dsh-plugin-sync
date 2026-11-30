@@ -6,7 +6,13 @@ window.__ModuleLoader__.load({
     const { useCallback, useEffect, useRef, useState } = React
 
     const NS = 'plugin-sync'
+    // Mirrors API_PATH and API_REQUEST_HEADER in src/constants.js; this bundle
+    // cannot import Host modules, so both copies change together.
     const API = '/dsh-plugin-sync/api'
+    const API_HEADER = 'x-dsh-plugin-sync'
+    const POLL_ACTIVE_MS = 900
+    const POLL_IDLE_MS = 3000
+    const TECHNICAL_DETAIL_MAX = 1600
 
     const EN = {
       nav: 'Plugin sync',
@@ -123,6 +129,7 @@ window.__ModuleLoader__.load({
       autoPullSkippedNoAccount: 'Automatic pull is waiting for the Nutstore account.',
       autoPullSkippedNoPassword: 'Automatic pull is waiting for the application password.',
       error: 'Error',
+      errorBody: 'The operation failed. The technical message is under “Show details”.',
       retry: 'Retry',
       loading: 'Loading sync state…',
       loadFailed: 'Cannot load the plugin sync state.',
@@ -290,6 +297,7 @@ window.__ModuleLoader__.load({
       autoPullSkippedNoAccount: '自动拉取等待配置坚果云账号。',
       autoPullSkippedNoPassword: '自动拉取等待配置应用密码。',
       error: '错误',
+      errorBody: '操作失败，技术信息见“显示详情”。',
       retry: '重试',
       loading: '正在加载同步状态…',
       loadFailed: '无法加载插件同步状态。',
@@ -449,14 +457,15 @@ window.__ModuleLoader__.load({
       if (!error) return null
       const kind = errorKind(error.code)
       const title = kind === 'auth' ? t('authFailedTitle') : kind === 'network' ? t('networkFailedTitle') : t('error')
-      const body = kind === 'auth' ? t('authFailedBody') : kind === 'network' ? t('networkFailedBody') : error.message
+      const body = kind === 'auth' ? t('authFailedBody') : kind === 'network' ? t('networkFailedBody') : t('errorBody')
+      const technical = [error.message, error.detail].filter(Boolean).map(String).join('\n')
       return h('div', { className: 'ps-alert ps-alert--error', role: 'alert' },
         h('div', { className: 'ps-alert-title' }, title),
         h('div', { className: 'ps-alert-body' }, body),
         error.code ? h('div', { className: 'ps-meta' }, `${t('errorCode')}: ${error.code}`) : null,
-        error.detail ? h('details', { className: 'ps-details' },
+        technical ? h('details', { className: 'ps-details' },
           h('summary', null, t('showDetails')),
-          h('pre', null, String(error.detail).slice(0, 1200)),
+          h('pre', null, technical.slice(0, TECHNICAL_DETAIL_MAX)),
         ) : null,
         h('div', { className: 'ps-row-actions' },
           kind === 'auth' ? h(SmallButton, { onClick: onUpdatePassword, tone: 'warn' }, t('updatePassword')) : null,
@@ -558,7 +567,7 @@ window.__ModuleLoader__.load({
             void loadState(true).finally(() => {
               // The next render sees the new status and stops this loop.
             })
-          }, 900)
+          }, POLL_ACTIVE_MS)
           return () => {
             polling.current = false
             clearInterval(timer)
@@ -571,7 +580,7 @@ window.__ModuleLoader__.load({
           if (data?.job?.status === 'running') return
           const timer = setInterval(() => {
             if (!polling.current) void loadState(true)
-          }, 3000)
+          }, POLL_IDLE_MS)
           return () => clearInterval(timer)
         }, [data?.job?.status, loadState])
 
@@ -594,7 +603,7 @@ window.__ModuleLoader__.load({
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'X-DSH-Plugin-Sync': '1',
+              [API_HEADER]: '1',
             },
             body: JSON.stringify({ action, payload }),
           })
